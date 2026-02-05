@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas - API REST</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <!-- Pantalla de Autenticación -->
+    <div id="authScreen" class="screen active">
+        <div class="auth-container">
+            <h1>Gestor de Tareas</h1>
+            <p class="subtitle">Autenticación con JWT</p>
+
+            <div class="auth-tabs">
+                <button id="tabLogin" class="tab-btn active" onclick="cambiarTab('login')">Iniciar Sesión</button>
+                <button id="tabRegister" class="tab-btn" onclick="cambiarTab('register')">Registrarse</button>
+            </div>
+
+            <!-- Formulario Login -->
+            <form id="formLogin" class="auth-form active" onsubmit="return handleLogin(event)">
+                <h2>Inicia Sesión</h2>
+                <input type="text" id="loginUsername" placeholder="Usuario" required />
+                <input type="password" id="loginPassword" placeholder="Contraseña" required />
+                <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                <p id="loginError" class="error-msg"></p>
+            </form>
+
+            <!-- Formulario Register -->
+            <form id="formRegister" class="auth-form" onsubmit="return handleRegister(event)">
+                <h2>Crear Nueva Cuenta</h2>
+                <input type="text" id="regUsername" placeholder="Usuario" required minlength="3" />
+                <input type="password" id="regPassword" placeholder="Contraseña" required minlength="6" />
+                <input type="password" id="regPasswordConfirm" placeholder="Confirmar contraseña" required minlength="6" />
+                <button type="submit" class="btn-primary">Registrarse</button>
+                <p id="registerError" class="error-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pantalla de Tareas -->
+    <div id="tareaScreen" class="screen">
+        <div class="container">
+            <header class="header">
+                <h1>Lista de Tareas</h1>
+                <div class="user-info">
+                    <span id="userDisplay">Usuario</span>
+                    <button id="btnLogout" class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+                </div>
+            </header>
+
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="inputTarea" 
+                    placeholder="Ingresa una nueva tarea..." 
+                    onkeypress="if(event.key === 'Enter') agregarTareaAPI()"
+                />
+                <button id="btnAgregar" class="btn-primary" onclick="agregarTareaAPI()">Agregar Tarea</button>
+            </div>
+
+            <div class="filtros">
+                <button class="filter-btn active" onclick="filtrarTareas('todas')">Todas</button>
+                <button class="filter-btn" onclick="filtrarTareas('activas')">Activas</button>
+                <button class="filter-btn" onclick="filtrarTareas('completadas')">Completadas</button>
+            </div>
+
+            <div id="loadingSpinner" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <ul id="listaTareas" class="lista-tareas"></ul>
+
+            <p id="mensajeApi" class="api-message"></p>
+        </div>
+    </div>
+
+    <script src="Script.js"></script>
+</body>
+</html>
